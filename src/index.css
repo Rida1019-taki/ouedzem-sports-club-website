@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #0A192F;
+  --color-primary-light: #172A45;
+  --color-primary-dark: #020C1B;
+  --color-accent: #00B4D8;
+  --color-accent-light: #90E0EF;
+  --color-accent-dark: #0077B6;
+  --color-premium-gold: #C5A059;
+  --color-premium-beige: #F5F5DC;
+  
+  --font-sans: "Montserrat", sans-serif;
+  --font-serif: "Playfair Display", serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply font-sans text-primary bg-white overflow-x-hidden;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+@utility glass-card {
+  @apply bg-white/80 backdrop-blur-md border border-white/20 shadow-xl;
+}
+
+@utility text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-accent to-primary-light;
+}
+
+@utility btn-primary {
+  @apply bg-primary text-white px-8 py-3 rounded-full font-semibold transition-all hover:bg-primary-light hover:shadow-lg active:scale-95 cursor-pointer;
+}
+
+@utility btn-accent {
+  @apply bg-accent text-white px-8 py-3 rounded-full font-semibold transition-all hover:bg-accent-dark hover:shadow-lg active:scale-95 cursor-pointer;
+}
+
+@utility btn-outline {
+  @apply border-2 border-primary text-primary px-8 py-3 rounded-full font-semibold transition-all hover:bg-primary hover:text-white active:scale-95 cursor-pointer;
+}
